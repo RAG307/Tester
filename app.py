@@ -24,8 +24,8 @@ def init_db(db_path: str = ":memory:") -> sqlite3.Connection:
 def search_notes(conn: sqlite3.Connection, author: str) -> List[Tuple[int, str, str]]:
     """Return public and author notes matching `author`."""
     # VULNERABLE (CWE-89): Direct string interpolation into SQL query
-    query = f"SELECT id, title, body FROM notes WHERE author = '{author}'"
-    cur = conn.execute(query)
+    query = "SELECT id, title, body FROM notes WHERE author = ?"
+    cur = conn.execute(query, (author,))
     return cur.fetchall()
 
 
